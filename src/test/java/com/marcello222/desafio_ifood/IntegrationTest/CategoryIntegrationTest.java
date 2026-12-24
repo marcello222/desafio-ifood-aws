@@ -38,6 +38,12 @@ public class CategoryIntegrationTest {
     }
 
     @Test
+    public void testGetCategoryNotFound() throws Exception {
+        mockMvc.perform(get("/api/category/id-inexistente"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     public void testGetCategory() throws Exception {
         CategoryDto categoryDto = CategoryDtoTemplate.CategoryTemplate();
 

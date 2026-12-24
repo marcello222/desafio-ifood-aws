@@ -33,7 +33,7 @@ public class ProductService {
 
     public Product createdProduct(ProductDto productDto) {
         Category category = this.categoryService.getById(productDto.getCategoryId()).orElseThrow(
-                ProductNotFoundException::new);
+                CategoryNotFoundException::new);
 
         Product newProduct = this.productMapper.toEntity(productDto);
         newProduct.setCategory(category);
@@ -61,10 +61,10 @@ public class ProductService {
 
         Product updatedProduct = this.productMapper.toEntity(productDto);
 
-        if (!updatedProduct.getTitle().isEmpty()) {
+        if (updatedProduct.getTitle() != null && !updatedProduct.getTitle().isEmpty()) {
             product.setTitle(productDto.getTitle());
         }
-        if (!updatedProduct.getDescription().isEmpty()) {
+        if (updatedProduct.getDescription() != null && !updatedProduct.getDescription().isEmpty()) {
             product.setDescription(productDto.getDescription());
         }
         if (!(productDto.getPrice() == null)) {

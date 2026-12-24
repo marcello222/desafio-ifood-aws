@@ -19,7 +19,7 @@ public class AwsSnsService {
     }
 
     public void publish(MessageDto message) {
-       this.amazonSnsClient.publish(catalogEventsTopic.getTopicArn(), message.toString());
+       this.amazonSnsClient.publish(catalogEventsTopic.getTopicArn(), message.message());
     }
 
     public void setAmazonSNS(AmazonSNS amazonSnsClient) {

@@ -2,18 +2,18 @@ package com.marcello222.desafio_ifood.controller;
 
 import com.marcello222.desafio_ifood.domain.CategoryDto;
 import com.marcello222.desafio_ifood.entities.category.Category;
+import com.marcello222.desafio_ifood.exceptions.CategoryNotFoundException;
 import com.marcello222.desafio_ifood.services.CategoryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/category")
 public class CategoryController {
 
-    private CategoryService categoryService;
+    private final CategoryService categoryService;
 
     public CategoryController(CategoryService categoryService) {
         this.categoryService = categoryService;
@@ -44,8 +44,8 @@ public class CategoryController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Optional<Category>> getCategory(@PathVariable("id") String id) {
-        Optional<Category> category = this.categoryService.getById(id);
+    public ResponseEntity<Category> getCategory(@PathVariable("id") String id) {
+        Category category = this.categoryService.getById(id).orElseThrow(CategoryNotFoundException::new);
         return ResponseEntity.ok().body(category);
     }
 

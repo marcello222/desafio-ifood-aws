@@ -15,18 +15,18 @@ public class AwsSnsConfig {
     @Value("${aws.region}")
     private String region;
 
-    @Value("${aws.secretLKey}")
-    private String accessKey;
-
     @Value("${aws.accessKeyId}")
-    private String secretKey;
+    private String accessKeyId;
+
+    @Value("${aws.secretAccessKey}")
+    private String secretAccessKey;
 
     @Value("${aws.sns.topic.arn}")
     private String catalogTopicArn;
 
     @Bean
     public AmazonSNS amazonSNSBuilder() {
-        BasicAWSCredentials credentials = new BasicAWSCredentials(accessKey, secretKey);
+        BasicAWSCredentials credentials = new BasicAWSCredentials(accessKeyId, secretAccessKey);
         return AmazonSNSClientBuilder
                 .standard()
                 .withCredentials(new AWSStaticCredentialsProvider(credentials))

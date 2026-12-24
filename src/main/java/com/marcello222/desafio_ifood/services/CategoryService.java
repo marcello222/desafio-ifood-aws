@@ -38,10 +38,10 @@ public class CategoryService {
 
         Category updatedCategory = this.categoryMapper.toEntity(categoryDto);
 
-        if (!updatedCategory.getTitle().isEmpty()) {
+        if (updatedCategory.getTitle() != null && !updatedCategory.getTitle().isEmpty()) {
             category.setTitle(categoryDto.getTitle());
         }
-        if (!updatedCategory.getDescription().isEmpty()) {
+        if (updatedCategory.getDescription() != null && !updatedCategory.getDescription().isEmpty()) {
             category.setDescription(categoryDto.getDescription());
         }
         return this.categoryRepository.save(category);
